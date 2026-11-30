@@ -112,6 +112,9 @@ public class EmailService : IEmailService
     {
         const string subject = "Nalog je verifikovan";
         var cancellationDeadlineHours = await _settingsService.GetCancellationDeadlineHoursAsync(cancellationToken);
+        var cancellationRuleText = cancellationDeadlineHours > 0
+            ? $"najkasnije {cancellationDeadlineHours} h pre početka treninga"
+            : "sve do početka treninga";
         var plainTextBody = $"""
             Zdravo {firstName},
 
@@ -127,7 +130,7 @@ public class EmailService : IEmailService
             - Rezervacija je moguća i bez aktivnog paketa. Termin se skida tek kada prisustvujete treningu ili kada Sara označi izostanak.
             - Paket 6 i Paket 12 važe 30 dana od aktivacije. Pri obnovi Paketa 12 mogu se preneti najviše 2 neiskorišćena termina; termini iz Paketa 6 se ne prenose.
             - Pojedinačni termini ostaju aktivni dok ih ne iskoristite.
-            - Rezervaciju možete otkazati najkasnije {cancellationDeadlineHours} h pre početka treninga.
+            - Rezervaciju možete otkazati {cancellationRuleText}.
 
             Stanje termina, sledeći trening i istoriju uplata možete proveriti u aplikaciji.
             """;
@@ -138,7 +141,7 @@ public class EmailService : IEmailService
             BuildHtmlTemplate(
                 "Nalog je verifikovan",
                 firstName,
-                $"Vaš nalog je uspešno verifikovan. Rezervišite budući trening (najviše 3 naredne rezervacije). Paket 6 i Paket 12 važe 30 dana; uz obnovu Paketa 12 prenose se najviše 2 neiskorišćena termina, a pojedinačni termini važe dok ih ne iskoristite. Rezervaciju otkažite najmanje {cancellationDeadlineHours} h pre treninga."),
+                $"Vaš nalog je uspešno verifikovan. Rezervišite budući trening (najviše 3 naredne rezervacije). Paket 6 i Paket 12 važe 30 dana; uz obnovu Paketa 12 prenose se najviše 2 neiskorišćena termina, a pojedinačni termini važe dok ih ne iskoristite. Rezervaciju možete otkazati {cancellationRuleText}."),
             plainTextBody,
             cancellationToken);
     }

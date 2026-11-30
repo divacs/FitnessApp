@@ -281,6 +281,26 @@ public class ReservationServiceTests
     }
 
     [Fact]
+    public async Task CancelReservationAsync_WhenDeadlineIsZero_ShouldAllowCancellationJustBeforeTrainingStarts()
+    {
+        var services = CreateServiceProvider(cancellationDeadlineHours: 0);
+        var dbContext = services.GetRequiredService<AppDbContext>();
+        var reservationService = services.GetRequiredService<IReservationService>();
+        var user = CreateUser(UserStatus.Verified);
+        var training = CreateTraining(DateTime.UtcNow.AddMinutes(5), capacity: 10);
+        var reservation = CreateReservation(user.Id, training.Id);
+        dbContext.Users.Add(user);
+        dbContext.TrainingSessions.Add(training);
+        dbContext.Reservations.Add(reservation);
+        await dbContext.SaveChangesAsync();
+
+        var response = await reservationService.CancelReservationAsync(reservation.Id, user.Id);
+
+        response.Status.Should().Be(ReservationStatus.Cancelled);
+        response.CancelledByUser.Should().BeTrue();
+    }
+
+    [Fact]
     public async Task CancelReservationAsync_WhenTrainingHasStarted_ShouldThrowConflict()
     {
         var services = CreateServiceProvider();
