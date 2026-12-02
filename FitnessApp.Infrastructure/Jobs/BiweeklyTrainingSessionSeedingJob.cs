@@ -17,7 +17,7 @@ public class BiweeklyTrainingSessionSeedingJob
     private const string FallbackTrainingTitle = "Trening";
     private const string FixedTrainingTitle = "Aerobik";
     private const string FixedTrainingLocation = "Srnetička 4";
-    private const int FixedTrainingCapacity = 15;
+    private const int FixedTrainingCapacity = 16;
     private static readonly DateTime SeedStartDate = new(2026, 9, 1);
     private static readonly TrainingSlot[] DefaultSchedule =
     [

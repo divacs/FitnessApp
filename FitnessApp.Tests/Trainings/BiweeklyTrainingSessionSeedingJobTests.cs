@@ -58,7 +58,7 @@ public class BiweeklyTrainingSessionSeedingJobTests
         trainings.Count(training => training.Location == "Srnetička 4").Should().Be(5);
         trainings.Should().OnlyContain(training => training.Description == "Grupni trening");
         trainings.Where(training => training.StartTime != existingUtcStartTime)
-            .Should().OnlyContain(training => training.Capacity == 15);
+            .Should().OnlyContain(training => training.Capacity == 16);
         trainings.Should().OnlyContain(training => training.TrainerName == "Sara");
         trainings.Should().OnlyContain(training => training.EndTime - training.StartTime == TimeSpan.FromMinutes(75));
         trainings.Single(training => training.StartTime == existingUtcStartTime).Title.Should().Be("Old Template Title");

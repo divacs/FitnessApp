@@ -261,29 +261,10 @@ public class ReservationServiceTests
     }
 
     [Fact]
-    public async Task CancelReservationAsync_WhenCancellationDeadlineHasPassed_ShouldThrowConflict()
+    public async Task CancelReservationAsync_ShouldAllowCancellationJustBeforeTrainingStarts()
     {
+        // Cancellation has no deadline; even a configured deadline setting must not block it.
         var services = CreateServiceProvider(cancellationDeadlineHours: 12);
-        var dbContext = services.GetRequiredService<AppDbContext>();
-        var reservationService = services.GetRequiredService<IReservationService>();
-        var user = CreateUser(UserStatus.Verified);
-        var training = CreateTraining(DateTime.UtcNow.AddHours(6), capacity: 10);
-        var reservation = CreateReservation(user.Id, training.Id);
-        dbContext.Users.Add(user);
-        dbContext.TrainingSessions.Add(training);
-        dbContext.Reservations.Add(reservation);
-        await dbContext.SaveChangesAsync();
-
-        var act = () => reservationService.CancelReservationAsync(reservation.Id, user.Id);
-
-        await act.Should().ThrowAsync<ConflictException>()
-            .WithMessage("Rok za otkazivanje rezervacije je prošao.");
-    }
-
-    [Fact]
-    public async Task CancelReservationAsync_WhenDeadlineIsZero_ShouldAllowCancellationJustBeforeTrainingStarts()
-    {
-        var services = CreateServiceProvider(cancellationDeadlineHours: 0);
         var dbContext = services.GetRequiredService<AppDbContext>();
         var reservationService = services.GetRequiredService<IReservationService>();
         var user = CreateUser(UserStatus.Verified);

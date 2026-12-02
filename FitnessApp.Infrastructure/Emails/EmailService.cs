@@ -1,5 +1,4 @@
 using FitnessApp.Application.Features.Emails.Interfaces;
-using FitnessApp.Application.Features.Settings.Interfaces;
 using FitnessApp.Application.Settings;
 using MailKit.Net.Smtp;
 using MailKit.Security;
@@ -14,18 +13,15 @@ public class EmailService : IEmailService
 {
     private readonly EmailSettings _emailSettings;
     private readonly AppSettings _appSettings;
-    private readonly ISettingsService _settingsService;
     private readonly ILogger<EmailService> _logger;
 
     public EmailService(
         IOptions<EmailSettings> emailSettings,
         IOptions<AppSettings> appSettings,
-        ISettingsService settingsService,
         ILogger<EmailService> logger)
     {
         _emailSettings = emailSettings.Value;
         _appSettings = appSettings.Value;
-        _settingsService = settingsService;
         _logger = logger;
     }
 
@@ -105,16 +101,13 @@ public class EmailService : IEmailService
             cancellationToken);
     }
 
-    public async Task SendUserVerifiedEmailAsync(
+    public Task SendUserVerifiedEmailAsync(
         string toEmail,
         string firstName,
         CancellationToken cancellationToken = default)
     {
         const string subject = "Nalog je verifikovan";
-        var cancellationDeadlineHours = await _settingsService.GetCancellationDeadlineHoursAsync(cancellationToken);
-        var cancellationRuleText = cancellationDeadlineHours > 0
-            ? $"najkasnije {cancellationDeadlineHours} h pre početka treninga"
-            : "sve do početka treninga";
+        const string cancellationRuleText = "sve do početka treninga";
         var plainTextBody = $"""
             Zdravo {firstName},
 
@@ -135,7 +128,7 @@ public class EmailService : IEmailService
             Stanje termina, sledeći trening i istoriju uplata možete proveriti u aplikaciji.
             """;
 
-        await SendAsync(
+        return SendAsync(
             toEmail,
             subject,
             BuildHtmlTemplate(

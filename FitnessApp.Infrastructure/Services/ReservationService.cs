@@ -5,7 +5,6 @@ using FitnessApp.Application.Features.Memberships.Interfaces;
 using FitnessApp.Application.Features.Reservations.DTOs;
 using FitnessApp.Application.Features.Reservations.Interfaces;
 using FitnessApp.Application.Features.Reservations.Mappings;
-using FitnessApp.Application.Features.Settings.Interfaces;
 using FitnessApp.Domain.Entities;
 using FitnessApp.Domain.Enums;
 using FitnessApp.Infrastructure.Persistence;
@@ -15,7 +14,7 @@ using Microsoft.Extensions.Logging;
 namespace FitnessApp.Infrastructure.Services;
 
 /// <summary>
-/// Implements reservation rules, cancellation deadlines, attendance, and no-show workflows.
+/// Implements reservation rules, cancellation, attendance, and no-show workflows.
 /// </summary>
 public class ReservationService : IReservationService
 {
@@ -23,18 +22,15 @@ public class ReservationService : IReservationService
 
     private readonly AppDbContext _dbContext;
     private readonly IBalanceService _balanceService;
-    private readonly ISettingsService _settingsService;
     private readonly ILogger<ReservationService> _logger;
 
     public ReservationService(
         AppDbContext dbContext,
         IBalanceService balanceService,
-        ISettingsService settingsService,
         ILogger<ReservationService> logger)
     {
         _dbContext = dbContext;
         _balanceService = balanceService;
-        _settingsService = settingsService;
         _logger = logger;
     }
 
@@ -239,15 +235,6 @@ public class ReservationService : IReservationService
         if (reservation.TrainingSession.StartTime <= utcNow)
         {
             throw new ConflictException("Trening je već počeo ili je završen.");
-        }
-
-        var cancellationDeadlineHours = await _settingsService.GetCancellationDeadlineHoursAsync(cancellationToken);
-        var cancellationDeadline = reservation.TrainingSession.StartTime
-            .AddHours(-cancellationDeadlineHours);
-
-        if (utcNow > cancellationDeadline)
-        {
-            throw new ConflictException("Rok za otkazivanje rezervacije je prošao.");
         }
 
         reservation.Status = ReservationStatus.Cancelled;
