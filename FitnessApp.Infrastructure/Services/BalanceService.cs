@@ -245,7 +245,7 @@ public class BalanceService : IBalanceService
                 [
                     "Šta uključuje: 6 grupnih treninga u toku meseca.",
                     "Trajanje paketa: Paket važi 30 dana od dana aktivacije.",
-                    "Korišćenje termina: Termini se zakazuju unapred putem aplikacije. Na raspolaganju su do 3 treninga nedeljno.",
+                    "Korišćenje termina: Termini se zakazuju unapred putem aplikacije. Na raspolaganju je 5 treninga nedeljno, 3 aerobik i 2 pilates, koje možete slobodno kombinovati.",
                     "Prenos termina: Neiskorišćeni termini se ne prenose u naredni mesec.",
                     "Cena: Na upit."
                 ],
@@ -253,7 +253,7 @@ public class BalanceService : IBalanceService
                 Features =
                 [
                     "6 grupnih treninga u toku meseca",
-                    "Do 3 treninga nedeljno",
+                    "5 treninga nedeljno: 3 aerobik i 2 pilates",
                     "Bez prenosa neiskorišćenih termina"
                 ],
                 Price = "Na upit",
@@ -270,7 +270,7 @@ public class BalanceService : IBalanceService
                 [
                     "Šta uključuje: 8 grupnih treninga u toku meseca.",
                     "Trajanje paketa: Paket važi 30 dana od dana aktivacije.",
-                    "Korišćenje termina: Termini se zakazuju unapred putem aplikacije. Na raspolaganju su do 3 treninga nedeljno.",
+                    "Korišćenje termina: Termini se zakazuju unapred putem aplikacije. Na raspolaganju je 5 treninga nedeljno, 3 aerobik i 2 pilates, koje možete slobodno kombinovati.",
                     "Prenos termina: Neiskorišćeni termini se ne prenose u naredni mesec.",
                     "Cena: Na upit."
                 ],
@@ -278,7 +278,7 @@ public class BalanceService : IBalanceService
                 Features =
                 [
                     "8 grupnih treninga u toku meseca",
-                    "Do 3 treninga nedeljno",
+                    "5 treninga nedeljno: 3 aerobik i 2 pilates",
                     "Bez prenosa neiskorišćenih termina"
                 ],
                 Price = "Na upit",
@@ -295,7 +295,7 @@ public class BalanceService : IBalanceService
                 [
                     "Šta uključuje: 12 grupnih treninga u toku meseca.",
                     "Trajanje paketa: Paket važi 30 dana od dana aktivacije.",
-                    "Korišćenje termina: Termini se zakazuju unapred putem aplikacije. Možete trenirati do 3 puta nedeljno.",
+                    "Korišćenje termina: Termini se zakazuju unapred putem aplikacije. Na raspolaganju je 5 treninga nedeljno, 3 aerobik i 2 pilates, koje možete slobodno kombinovati.",
                     "Prenos termina: Do 2 neiskorišćena termina mogu se preneti u naredni mesec uz obnovu paketa.",
                     "Cena: Na upit."
                 ],
@@ -303,7 +303,7 @@ public class BalanceService : IBalanceService
                 Features =
                 [
                     "12 grupnih treninga u toku meseca",
-                    "Do 3 treninga nedeljno",
+                    "5 treninga nedeljno: 3 aerobik i 2 pilates",
                     "Do 2 preneta termina uz obnovu"
                 ],
                 Price = "Na upit",
@@ -320,7 +320,7 @@ public class BalanceService : IBalanceService
             //     [
             //         "Šta uključuje: 16 grupnih treninga u toku meseca.",
             //         "Trajanje paketa: Paket važi 30 dana od dana aktivacije.",
-            //         "Korišćenje termina: Paket je namenjen redovnom treniranju i omogućava do 3 treninga nedeljno.",
+            //         "Korišćenje termina: Paket je namenjen redovnom treniranju. Na raspolaganju je 5 treninga nedeljno, 3 aerobik i 2 pilates, koje možete slobodno kombinovati.",
             //         "Prenos termina: Do 2 neiskorišćena termina mogu se preneti u naredni mesec uz obnovu paketa.",
             //         "Cena: Na upit."
             //     ],
@@ -328,7 +328,7 @@ public class BalanceService : IBalanceService
             //     Features =
             //     [
             //         "16 grupnih treninga u toku meseca",
-            //         "Do 3 treninga nedeljno",
+            //         "5 treninga nedeljno: 3 aerobik i 2 pilates",
             //         "Do 2 preneta termina uz obnovu"
             //     ],
             //     Price = "Na upit",
