@@ -81,6 +81,7 @@ public class AdminDashboardService : IAdminDashboardService
                 && !balance.IsExpired
                 && (balance.PurchaseType == PurchaseType.Package12
                     || balance.PurchaseType == PurchaseType.Package6
+                    || balance.PurchaseType == PurchaseType.Package8
                     || balance.PurchaseType == PurchaseType.Package16)
                 && balance.EndDate >= utcNow
                 && balance.EndDate <= expiringUntil)
@@ -150,6 +151,7 @@ public class AdminDashboardService : IAdminDashboardService
                 && (balance.PurchaseType == PurchaseType.SingleSessions
                     || ((balance.PurchaseType == PurchaseType.Package12
                             || balance.PurchaseType == PurchaseType.Package6
+                            || balance.PurchaseType == PurchaseType.Package8
                             || balance.PurchaseType == PurchaseType.Package16)
                         && balance.EndDate >= utcNow)))
             .Select(balance => balance.UserId)

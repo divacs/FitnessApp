@@ -104,6 +104,24 @@ public class AdminBalancesController : ControllerBase
     }
 
     /// <summary>
+    /// Dodaje paket od 8 termina korisniku.
+    /// </summary>
+    /// <param name="userId">Identifikator korisnika.</param>
+    /// <param name="request">Podaci za novi paket.</param>
+    /// <param name="cancellationToken">Token za otkazivanje zahteva.</param>
+    [HttpPost("users/{userId:guid}/balances/package-8")]
+    public async Task<ActionResult<ApiResponse<UserTrainingBalanceResponse>>> CreatePackage8(
+        Guid userId,
+        CreatePackage8Request request,
+        CancellationToken cancellationToken)
+    {
+        var adminId = User.GetUserId();
+        var balance = await _balanceService.CreatePackage8Async(userId, request, adminId, cancellationToken);
+
+        return Ok(ApiResponse<UserTrainingBalanceResponse>.Success(balance, "Paket od 8 termina je dodat."));
+    }
+
+    /// <summary>
     /// Dodaje paket od 16 termina korisniku.
     /// </summary>
     /// <param name="userId">Identifikator korisnika.</param>

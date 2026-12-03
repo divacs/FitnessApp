@@ -104,6 +104,7 @@ public class BalanceService : IBalanceService
                             && payment.PaymentType == balance.PurchaseType)
                         : balance.PurchaseType != PurchaseType.Package6
                             && balance.PurchaseType != PurchaseType.Package12
+                            && balance.PurchaseType != PurchaseType.Package8
                             && balance.PurchaseType != PurchaseType.Package16
                             || _dbContext.Payments.Any(payment =>
                                 payment.UserId == balance.UserId
@@ -136,6 +137,7 @@ public class BalanceService : IBalanceService
                 balance.UserId == userId
                 && (balance.PurchaseType == PurchaseType.Package6
                     || balance.PurchaseType == PurchaseType.Package12
+                    || balance.PurchaseType == PurchaseType.Package8
                     || balance.PurchaseType == PurchaseType.Package16)
                 && _dbContext.Payments.Any(payment =>
                     payment.UserId == balance.UserId
@@ -151,6 +153,7 @@ public class BalanceService : IBalanceService
                 payment.UserId == userId
                 && (payment.PaymentType == PurchaseType.Package6
                     || payment.PaymentType == PurchaseType.Package12
+                    || payment.PaymentType == PurchaseType.Package8
                     || payment.PaymentType == PurchaseType.Package16))
             .OrderByDescending(payment => payment.PaymentDate)
             .Select(payment => new MembershipPaymentLookup(
@@ -212,6 +215,7 @@ public class BalanceService : IBalanceService
                             && payment.PaymentType == balance.PurchaseType)
                         : balance.PurchaseType != PurchaseType.Package6
                             && balance.PurchaseType != PurchaseType.Package12
+                            && balance.PurchaseType != PurchaseType.Package8
                             && balance.PurchaseType != PurchaseType.Package16
                             || _dbContext.Payments.Any(payment =>
                                 payment.UserId == balance.UserId
@@ -255,6 +259,31 @@ public class BalanceService : IBalanceService
                 Price = "Na upit",
                 PurchaseType = PurchaseType.Package6,
                 NumberOfSessions = 6
+            },
+            new AvailablePackageResponse
+            {
+                Title = "Paket 8 termina",
+                Subtitle = "Za lako kombinovanje treninga",
+                Description = "Paket važi 30 dana od dana aktivacije.",
+                LearnMoreDescription = "Za one koji žele redovan ritam i slobodu da kombinuju različite vrste treninga.",
+                Details =
+                [
+                    "Šta uključuje: 8 grupnih treninga u toku meseca.",
+                    "Trajanje paketa: Paket važi 30 dana od dana aktivacije.",
+                    "Korišćenje termina: Termini se zakazuju unapred putem aplikacije. Na raspolaganju su do 3 treninga nedeljno.",
+                    "Prenos termina: Neiskorišćeni termini se ne prenose u naredni mesec.",
+                    "Cena: Na upit."
+                ],
+                Badge = null,
+                Features =
+                [
+                    "8 grupnih treninga u toku meseca",
+                    "Do 3 treninga nedeljno",
+                    "Bez prenosa neiskorišćenih termina"
+                ],
+                Price = "Na upit",
+                PurchaseType = PurchaseType.Package8,
+                NumberOfSessions = 8
             },
             new AvailablePackageResponse
             {
@@ -365,6 +394,22 @@ public class BalanceService : IBalanceService
             adminId,
             PurchaseType.Package6,
             totalSessions: 6,
+            cancellationToken);
+    }
+
+    public Task<UserTrainingBalanceResponse> CreatePackage8Async(
+        Guid userId,
+        CreatePackage8Request request,
+        Guid adminId,
+        CancellationToken cancellationToken = default)
+    {
+        return CreateMonthlyPackageAsync(
+            userId,
+            request.StartDate,
+            request.Notes,
+            adminId,
+            PurchaseType.Package8,
+            totalSessions: 8,
             cancellationToken);
     }
 
@@ -591,6 +636,7 @@ public class BalanceService : IBalanceService
                 && balance.RemainingSessions > 0
                 && (balance.PurchaseType == PurchaseType.Package6
                     || balance.PurchaseType == PurchaseType.Package12
+                    || balance.PurchaseType == PurchaseType.Package8
                     || balance.PurchaseType == PurchaseType.Package16)
                 && balance.StartDate <= utcNow
                 && balance.EndDate >= utcNow
@@ -761,7 +807,7 @@ public class BalanceService : IBalanceService
 
     private static bool IsMonthlyPackage(PurchaseType purchaseType)
     {
-        return purchaseType is PurchaseType.Package6 or PurchaseType.Package12 or PurchaseType.Package16;
+        return purchaseType is PurchaseType.Package6 or PurchaseType.Package12 or PurchaseType.Package8 or PurchaseType.Package16;
     }
 
     private static DateTime? FindPaymentDate(
@@ -788,6 +834,7 @@ public class BalanceService : IBalanceService
                 balance.UserId == userId
                 && (balance.PurchaseType == PurchaseType.Package6
                     || balance.PurchaseType == PurchaseType.Package12
+                    || balance.PurchaseType == PurchaseType.Package8
                     || balance.PurchaseType == PurchaseType.Package16)
                 && balance.IsActive
                 && !balance.IsExpired
@@ -819,6 +866,7 @@ public class BalanceService : IBalanceService
         {
             PurchaseType.Package6 => 6,
             PurchaseType.Package12 => 12,
+            PurchaseType.Package8 => 8,
             PurchaseType.Package16 => 16,
             _ => 0
         };

@@ -273,6 +273,7 @@ public class AutoAttendanceServiceTests
         public Task<IReadOnlyCollection<AvailablePackageResponse>> GetAvailablePackagesAsync(CancellationToken cancellationToken = default) => throw new NotImplementedException();
         public Task<UserTrainingBalanceResponse> CreatePackage12Async(Guid userId, CreatePackage12Request request, Guid adminId, CancellationToken cancellationToken = default) => throw new NotImplementedException();
         public Task<UserTrainingBalanceResponse> CreatePackage6Async(Guid userId, CreatePackage6Request request, Guid adminId, CancellationToken cancellationToken = default) => throw new NotImplementedException();
+        public Task<UserTrainingBalanceResponse> CreatePackage8Async(Guid userId, CreatePackage8Request request, Guid adminId, CancellationToken cancellationToken = default) => throw new NotImplementedException();
         public Task<UserTrainingBalanceResponse> CreatePackage16Async(Guid userId, CreatePackage16Request request, Guid adminId, CancellationToken cancellationToken = default) => throw new NotImplementedException();
         public Task<UserTrainingBalanceResponse> AddSingleSessionsAsync(Guid userId, AddSingleSessionsRequest request, Guid adminId, CancellationToken cancellationToken = default) => throw new NotImplementedException();
         public Task ApplyCarryOverAsync(Guid userId, CancellationToken cancellationToken = default) => throw new NotImplementedException();

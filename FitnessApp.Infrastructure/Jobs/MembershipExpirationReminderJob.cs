@@ -44,6 +44,7 @@ public class MembershipExpirationReminderJob
                     && balance.User.UserStatus == UserStatus.Verified
                     && (balance.PurchaseType == PurchaseType.Package12
                         || balance.PurchaseType == PurchaseType.Package6
+                        || balance.PurchaseType == PurchaseType.Package8
                         || balance.PurchaseType == PurchaseType.Package16)
                     && balance.StartDate <= DateTime.UtcNow
                     && balance.EndDate >= expirationDayStart

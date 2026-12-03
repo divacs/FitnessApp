@@ -138,6 +138,32 @@ public class BalanceServiceTests
     }
 
     [Fact]
+    public async Task CreatePackage8Async_ShouldCreateMonthlyPackageWithEightSessions()
+    {
+        var services = CreateServiceProvider();
+        var dbContext = services.GetRequiredService<AppDbContext>();
+        var balanceService = services.GetRequiredService<IBalanceService>();
+        var user = CreateUser();
+        var adminId = Guid.NewGuid();
+        var startDate = new DateTime(2026, 6, 1, 0, 0, 0, DateTimeKind.Utc);
+        dbContext.Users.Add(user);
+        await dbContext.SaveChangesAsync();
+
+        var response = await balanceService.CreatePackage8Async(
+            user.Id,
+            new CreatePackage8Request
+            {
+                StartDate = startDate
+            },
+            adminId);
+
+        response.PurchaseType.Should().Be(PurchaseType.Package8);
+        response.TotalSessions.Should().Be(8);
+        response.RemainingSessions.Should().Be(8);
+        response.EndDate.Should().Be(startDate.AddMonths(1));
+    }
+
+    [Fact]
     public async Task CreatePackage6Async_WhenActiveOrScheduledMembershipExists_ShouldQueueNewMembershipAfterLastScheduledMembership()
     {
         var services = CreateServiceProvider();
@@ -592,6 +618,7 @@ public class BalanceServiceTests
 
     [Theory]
     [InlineData(PurchaseType.Package6, 6)]
+    [InlineData(PurchaseType.Package8, 8)]
     [InlineData(PurchaseType.Package12, 12)]
     [InlineData(PurchaseType.Package16, 16)]
     public async Task GetCurrentBalanceAsync_WhenMonthlyPackageHasLegacyPaymentWithoutStartDate_ShouldReturnRemainingSessions(

@@ -147,6 +147,7 @@ public class DashboardService : IDashboardService
         {
             PurchaseType.Package6 => 6,
             PurchaseType.Package12 => 12,
+            PurchaseType.Package8 => 8,
             PurchaseType.Package16 => 16,
             _ => 0
         };

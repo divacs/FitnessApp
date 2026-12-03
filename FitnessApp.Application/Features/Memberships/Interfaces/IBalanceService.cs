@@ -48,6 +48,15 @@ public interface IBalanceService
         CancellationToken cancellationToken = default);
 
     /// <summary>
+    /// Creates a monthly 8-session package.
+    /// </summary>
+    Task<UserTrainingBalanceResponse> CreatePackage8Async(
+        Guid userId,
+        CreatePackage8Request request,
+        Guid adminId,
+        CancellationToken cancellationToken = default);
+
+    /// <summary>
     /// Creates a monthly 16-session package.
     /// </summary>
     Task<UserTrainingBalanceResponse> CreatePackage16Async(

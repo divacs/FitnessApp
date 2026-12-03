@@ -86,6 +86,7 @@ public class UserService : IUserService
                         && (
                             ((balance.PurchaseType == PurchaseType.Package6
                                 || balance.PurchaseType == PurchaseType.Package12
+                                || balance.PurchaseType == PurchaseType.Package8
                                 || balance.PurchaseType == PurchaseType.Package16)
                                 && balance.StartDate <= utcNow
                                 && balance.EndDate >= utcNow
@@ -125,6 +126,7 @@ public class UserService : IUserService
                         && balance.RemainingSessions > 0
                         && ((balance.PurchaseType == PurchaseType.Package6
                                 || balance.PurchaseType == PurchaseType.Package12
+                                || balance.PurchaseType == PurchaseType.Package8
                                 || balance.PurchaseType == PurchaseType.Package16)
                             ? balance.StartDate <= utcNow
                                 && balance.EndDate >= utcNow

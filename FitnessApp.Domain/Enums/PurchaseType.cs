@@ -23,5 +23,10 @@ public enum PurchaseType
     /// <summary>
     /// Purchase of individual training sessions.
     /// </summary>
-    SingleSessions = 3
+    SingleSessions = 3,
+
+    /// <summary>
+    /// Package with eight training sessions.
+    /// </summary>
+    Package8 = 5
 }

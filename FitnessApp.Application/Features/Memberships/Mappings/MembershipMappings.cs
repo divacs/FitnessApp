@@ -70,6 +70,7 @@ public static class MembershipMappings
         {
             PurchaseType.Package6 => "Paket 6",
             PurchaseType.Package12 => "Paket 12",
+            PurchaseType.Package8 => "Paket 8",
             PurchaseType.Package16 => "Paket 16",
             PurchaseType.SingleSessions => "Pojedinačni termini",
             _ => purchaseType.ToString()

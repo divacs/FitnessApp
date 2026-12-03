@@ -255,7 +255,7 @@ public class PaymentService : IPaymentService
             _ = GetRequiredNumberOfSessions(request);
         }
 
-        if (request.PaymentType is PurchaseType.Package12 or PurchaseType.Package6 or PurchaseType.Package16)
+        if (request.PaymentType is PurchaseType.Package12 or PurchaseType.Package6 or PurchaseType.Package8 or PurchaseType.Package16)
         {
             _ = GetRequiredStartDate(request);
         }
@@ -309,6 +309,17 @@ public class PaymentService : IPaymentService
                     adminId,
                     cancellationToken);
                 
+
+            case PurchaseType.Package8:
+                return await _balanceService.CreatePackage8Async(
+                    request.UserId,
+                    new CreatePackage8Request
+                    {
+                        StartDate = GetRequiredStartDate(request),
+                        Notes = request.Note
+                    },
+                    adminId,
+                    cancellationToken);
 
             case PurchaseType.Package16:
                 return await _balanceService.CreatePackage16Async(
@@ -369,7 +380,7 @@ public class PaymentService : IPaymentService
             return;
         }
 
-        if (paymentType is not (PurchaseType.Package6 or PurchaseType.Package12 or PurchaseType.Package16 or PurchaseType.SingleSessions))
+        if (paymentType is not (PurchaseType.Package6 or PurchaseType.Package12 or PurchaseType.Package8 or PurchaseType.Package16 or PurchaseType.SingleSessions))
         {
             return;
         }
@@ -383,6 +394,7 @@ public class PaymentService : IPaymentService
                     x => x.UserId == userId
                          && (x.PurchaseType == PurchaseType.Package6
                              || x.PurchaseType == PurchaseType.Package12
+                             || x.PurchaseType == PurchaseType.Package8
                              || x.PurchaseType == PurchaseType.Package16)
                          && x.IsActive
                          && !x.IsExpired
@@ -484,6 +496,7 @@ public class PaymentService : IPaymentService
         {
             PurchaseType.Package12 => 12,
             PurchaseType.Package6 => 6,
+            PurchaseType.Package8 => 8,
             PurchaseType.Package16 => 16,
             PurchaseType.SingleSessions => GetRequiredNumberOfSessions(request),
             _ => throw new BadRequestException("Tip uplate nije validan.")
@@ -597,6 +610,7 @@ public class PaymentService : IPaymentService
                 && otherBalance.Id != balance.Id
                 && (otherBalance.PurchaseType == PurchaseType.Package6
                     || otherBalance.PurchaseType == PurchaseType.Package12
+                    || otherBalance.PurchaseType == PurchaseType.Package8
                     || otherBalance.PurchaseType == PurchaseType.Package16)
                 && otherBalance.IsActive
                 && !otherBalance.IsExpired
@@ -632,6 +646,7 @@ public class PaymentService : IPaymentService
                 && balance.Id != sourceBalance.Id
                 && (balance.PurchaseType == PurchaseType.Package6
                     || balance.PurchaseType == PurchaseType.Package12
+                    || balance.PurchaseType == PurchaseType.Package8
                     || balance.PurchaseType == PurchaseType.Package16)
                 && balance.IsActive
                 && !balance.IsExpired
@@ -677,6 +692,7 @@ public class PaymentService : IPaymentService
         {
             PurchaseType.Package6 => 6,
             PurchaseType.Package12 => 12,
+            PurchaseType.Package8 => 8,
             PurchaseType.Package16 => 16,
             _ => balance.TotalSessions
         };
@@ -718,7 +734,7 @@ public class PaymentService : IPaymentService
 
     private static bool IsPackagePaymentType(PurchaseType paymentType)
     {
-        return paymentType is PurchaseType.Package6 or PurchaseType.Package12 or PurchaseType.Package16;
+        return paymentType is PurchaseType.Package6 or PurchaseType.Package12 or PurchaseType.Package8 or PurchaseType.Package16;
     }
 
     private static IQueryable<Payment> ApplyFilters(

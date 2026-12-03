@@ -124,6 +124,38 @@ public class PaymentServiceTests
     }
 
     [Fact]
+    public async Task CreatePaymentAsync_WhenPackage8_ShouldCreatePaymentAndBalance()
+    {
+        var services = CreateServiceProvider();
+        var dbContext = services.GetRequiredService<AppDbContext>();
+        var paymentService = services.GetRequiredService<IPaymentService>();
+        var user = CreateUser();
+        var startDate = new DateTime(2026, 6, 1, 0, 0, 0, DateTimeKind.Utc);
+        dbContext.Users.Add(user);
+        await dbContext.SaveChangesAsync();
+
+        var response = await paymentService.CreatePaymentAsync(
+            new CreatePaymentRequest
+            {
+                UserId = user.Id,
+                Amount = 3000,
+                PaymentDate = startDate,
+                PaymentType = PurchaseType.Package8,
+                StartDate = startDate
+            },
+            Guid.NewGuid());
+
+        response.PaymentType.Should().Be(PurchaseType.Package8);
+        response.NumberOfSessions.Should().Be(8);
+
+        var balance = await dbContext.UserTrainingBalances.SingleAsync();
+        balance.PurchaseType.Should().Be(PurchaseType.Package8);
+        balance.TotalSessions.Should().Be(8);
+        balance.RemainingSessions.Should().Be(8);
+        balance.EndDate.Should().Be(startDate.AddMonths(1));
+    }
+
+    [Fact]
     public async Task CreatePaymentAsync_WhenPackageIsRecordedAfterPastReservation_ShouldSettleOverdueReservation()
     {
         var services = CreateServiceProvider();
